@@ -1,20 +1,20 @@
 import { Button } from "@/components/ui/button";
 import { Phone, Mail, Menu } from "lucide-react";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navItems = [
-    { name: "Home", href: "/" },
-    { name: "About", href: "about" },
-    { name: "Process", href: "process" },
-    { name: "Services", href: "services" },
-    
-    { name: "Nadi", href: "nadi", hasDropdown: true },
-    { name: "Kandam", href: "kaandam" },
-    { name: "Gallery", href: "gallery" },
-    { name: "Contact", href: "contact" }
+    { name: "Home", to: "/" },
+    { name: "About", to: "/about" },
+    { name: "Process", to: "/process" },
+    { name: "Services", to: "/services" },
+    { name: "Nadi", to: "/nadi", hasDropdown: true },
+    { name: "Kandam", to: "/kaandam" },
+    { name: "Gallery", to: "/gallery" },
+    { name: "Contact", to: "/contact" }
   ];
 
   return (
@@ -52,13 +52,13 @@ const Header = () => {
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center space-x-8">
               {navItems.map((item) => (
-                <a
+                <Link
                   key={item.name}
-                  href={item.href}
+                  to={item.to}
                   className="text-foreground hover:text-primary transition-colors duration-200 font-medium"
                 >
                   {item.name}
-                </a>
+                </Link>
               ))}
             </div>
 
@@ -78,14 +78,14 @@ const Header = () => {
             <div className="lg:hidden border-t border-border/20 py-4">
               <div className="flex flex-col space-y-4">
                 {navItems.map((item) => (
-                  <a
+                  <Link
                     key={item.name}
-                    href={item.href}
+                    to={item.to}
                     className="text-foreground hover:text-primary transition-colors duration-200 font-medium px-2"
                     onClick={() => setIsMenuOpen(false)}
                   >
                     {item.name}
-                  </a>
+                  </Link>
                 ))}
               </div>
             </div>
